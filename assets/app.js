@@ -1189,7 +1189,7 @@ Auth.onChange(() => {
       <span class="idx">${String(ep.n).padStart(2,'0')}</span>
       <span>
         <h3>${esc(ep.t)}</h3>
-        <p>${esc(ep.d)}</p>
+        <p>Season ${ep.season} · Episode ${ep.n}</p>
       </span>
       <svg class="ic go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
     </a>`).join('');

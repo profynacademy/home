@@ -753,7 +753,7 @@ p{text-wrap:pretty;}
 @media (max-width:820px){ .signup{grid-template-columns:1fr;} }
 
 /* =========================================================
-   LISTEN (audio archive)
+   LISTEN (podcasts)
    ========================================================= */
 .listen{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,4vw,52px);align-items:start;}
 .ep{
@@ -791,8 +791,6 @@ p{text-wrap:pretty;}
 .podcast-season{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);}
 .podcast-season h2{font-size:1.35rem;margin-bottom:10px;}
 .podcast-season p{color:var(--ink-2);font-size:.92rem;}
-.podcast-archive summary{cursor:pointer;font-family:var(--font-display);font-weight:600;font-size:1.15rem;padding:18px 0;border-block:1px solid var(--line);}
-.podcast-archive > p{margin:18px 0;}
 @media(max-width:600px){.podcast-seasons{grid-template-columns:1fr;}}
 
 /* =========================================================
