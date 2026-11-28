@@ -648,9 +648,9 @@ function toast(title, desc){
 /* ---------- routing ---------- */
 /* ---------- routing: every view has a real URL, so each one can be indexed ---------- */
 const SITE = 'https://profyn.org';
-const PAGES = ['home','courses','course','track-cert','practice','workshops','listen','team','join','login','learning','welcome','privacy','terms','404'];
-const NAV_FOR = { courses:'courses', course:'courses', 'track-cert':'courses', practice:'practice', workshops:'workshops', listen:'listen', team:'team', learning:'learning' };
-const PATHS = { home:'/', courses:'/courses/', practice:'/practice/', workshops:'/workshops/', listen:'/listen/', team:'/team/',
+const PAGES = ['home','courses','course','track-cert','practice','workshops','listen','about','team','join','login','learning','welcome','privacy','terms','404'];
+const NAV_FOR = { courses:'courses', course:'courses', 'track-cert':'courses', practice:'practice', workshops:'workshops', listen:'listen', about:'about', team:'team', learning:'learning' };
+const PATHS = { home:'/', courses:'/courses/', practice:'/practice/', workshops:'/workshops/', listen:'/listen/', about:'/about/', team:'/team/',
                 join:'/join/', login:'/login/', learning:'/my-learning/', welcome:'/welcome/', privacy:'/privacy/', terms:'/terms/' };
 const pathFor = (page, param) => page === 'course' ? `/courses/${param}/` : (PATHS[page] || null);
 /* the single-file preview runs from a .html file or file://, where routes do not exist */
@@ -670,8 +670,9 @@ const ROUTE_META = {
   home:      { title:'Profyn - Money skills for early careers', desc:'Student-led financial literacy for Gen Z. 40 free courses on budgeting, credit scores, student loans, taxes and investing, plus live workshops.' },
   courses:   { title:'40 Free Personal Finance Courses for Students | Profyn', desc:'Budgeting, credit scores, student loans, taxes, investing and more. 40 free, self-paced courses built for high school and college students.' },
   practice:  { title:'Personal Finance Practice Questions | Profyn', desc:'270 practice questions across nine topics, from budgeting and credit to taxes and investing. Every answer explains the reasoning.' },
-  workshops: { title:'Live Financial Literacy Workshops | Profyn', desc:'Free two-hour workshops on Zoom, twice a month. One money topic worked through properly, with time for your questions at the end.' },
+  workshops: { title:'Live Financial Literacy Workshops | Profyn', desc:'Free two-hour workshops on Zoom. One money topic worked through properly, with time for your questions at the end.' },
   listen:    { title:'Personal Finance Audio Library | Profyn', desc:'Short audio episodes on one money idea each, from credit scores to index funds. Made for a commute or a walk.' },
+  about:     { title:"About Us | Profyn", desc:"Profyn is a global, student-led personal finance platform for Gen Z. Learn how 500+ interviews across 17 countries shaped our courses, podcasts and workshops." },
   team:      { title:'Our Team | Profyn', desc:'Profyn is student-led. Meet the co-founders and leadership team building free financial literacy for Gen Z.' },
   join:      { title:'Join Profyn | Free Financial Literacy for Students', desc:'Create a free Profyn account with Google or email and keep your course progress on every device.' },
   login:     { title:'Log in | Profyn', desc:'Log in to Profyn to pick up your courses where you left off.', noindex:true },
@@ -2072,7 +2073,6 @@ function renderSessions(){
   if (upcoming.some(s => s.id === selected)) sel.value = selected;
   const canReserve = selected ? available.some(s => s.id === selected) : available.length > 0;
   $('#wsSubmit').disabled = workshopSubmitting || !canReserve;
-  $('#wsSignupNote').hidden = upcoming.every(s => !!WorkshopBookings.session(s.id));
   const note = $('#wsNote');
   note.hidden = !WorkshopBookings.preview && !!Auth.user;
   note.innerHTML = WorkshopBookings.preview
@@ -2125,9 +2125,9 @@ $('#wsForm').addEventListener('submit', async e => {
     clearForm($('#wsForm'));
     if (showWorkshopThanks(result, chosen)) return;
     toast(result.requestOnly ? 'Signup request saved' : result.alreadyRegistered ? 'Already registered' : WorkshopBookings.preview ? 'Test seat reserved' : 'Seat reserved',
-      result.requestOnly ? `Your signup request for ${chosen.title} has been saved. Your seat and joining details are not confirmed yet.` : result.alreadyRegistered ? `You already have a seat for ${chosen.title}.`
+      result.requestOnly ? `Your signup request for ${chosen.title} has been saved. Zoom link will be sent one hour prior to start time.` : result.alreadyRegistered ? `You already have a seat for ${chosen.title}. Zoom link will be sent one hour prior to start time.`
       : WorkshopBookings.preview ? `Your test booking for ${chosen.title} was saved locally. No email will be sent.`
-      : `Your registration for ${chosen.title} has been saved.`);
+      : `Your registration for ${chosen.title} has been saved. Zoom link will be sent one hour prior to start time.`);
   } catch (err) {
     error.textContent = err.code && err.code.startsWith('workshop/') ? err.message : 'We could not save your registration. Please try again; no seat has been confirmed.';
     error.hidden = false;

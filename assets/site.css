@@ -1014,3 +1014,19 @@ p{text-wrap:pretty;}
 .podcast-episode{grid-template-columns:42px minmax(0,1fr);align-items:start}
 .podcast-episode audio{display:block;width:100%;max-width:100%;margin:16px 0 8px}
 .podcast-episode h3{overflow-wrap:anywhere}
+
+/* About Us */
+.about-shell{padding-bottom:clamp(64px,9vw,112px)}
+.about-stats,.about-programs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px}
+.about-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));margin:20px 0 0}
+.about-stats .stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+.about-stats dt{color:var(--ink-2);font-size:.9rem}
+.about-stats dd{margin:0;color:var(--accent);font-size:clamp(1.55rem,3vw,2rem);font-weight:600}
+.about-research,.about-team{padding:clamp(24px,5vw,48px);border:1px solid var(--line);border-radius:var(--r-lg)}
+.about-research{background:var(--accent-wash);margin-block:clamp(32px,6vw,64px) 20px}
+.about-team{background:var(--surface);margin-top:20px}
+.about-research p,.about-team p,.about-card p{color:var(--ink-2);line-height:1.65;margin:12px 0 0}
+.about-research p,.about-team p{max-width:70ch}
+.about-card{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.about-card .link-arrow{margin-top:auto;padding-top:16px}
+.about-team .btn{margin-top:20px}
