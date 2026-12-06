@@ -42,10 +42,17 @@ const TRACKS = [
   { id:"identity-theft", title:"Identity Theft: Locking Down Your Money Online", blurb:"Freeze your credit, secure your accounts, and know exactly what to do in the first hour if something is compromised.", cat:"Smart Financial Decisions", level:"Beginner", modules:6, hours:"2h 15m", short:"online security" },
   { id:"lifestyle-inflation", title:"Lifestyle Inflation: Why Raises Disappear", blurb:"Why spending rises to meet income, how to notice it happening to you, and how to keep part of every raise.", cat:"Smart Financial Decisions", level:"Intermediate", modules:5, hours:"2h", short:"lifestyle inflation" },
   { id:"money-social-media", title:"Money and Social Media: Comparison, Hype, and Bad Advice", blurb:"How finance content gets monetised, how to check whether advice is sound, and why everyone online seems richer.", cat:"Smart Financial Decisions", level:"Beginner", modules:6, hours:"2h 15m", short:"money and social media" },
-  { id:"side-hustles", title:"Side Hustles and Freelancing: Turning Skills Into Income", blurb:"Price your work, handle clients and invoices, and understand the tax side before the money starts arriving.", cat:"Smart Financial Decisions", level:"Intermediate", modules:7, hours:"2h 45m", short:"side income" }
+  { id:"side-hustles", title:"Side Hustles and Freelancing: Turning Skills Into Income", blurb:"Price your work, handle clients and invoices, and understand the tax side before the money starts arriving.", cat:"Smart Financial Decisions", level:"Intermediate", modules:7, hours:"2h 45m", short:"side income" },
+  {"id":"india-upi","country":"India","author":"Profyn","title":"Before You Scan: Paying Safely With UPI","blurb":"Read a UPI payment screen, check who receives the money, and decide when to verify or stop a secondhand purchase.","cat":"Profyn Around the Globe","level":"Beginner","modules":3,"hours":"0h 45m","short":"UPI payment safety"},
+  {"id":"brazil-pix-installments","country":"Brazil","author":"Profyn","title":"Paying Now or in Installments?","blurb":"Compare a Pix price with a card installment offer, then map both choices onto the dates your money comes in and goes out.","cat":"Profyn Around the Globe","level":"Beginner","modules":3,"hours":"0h 45m","short":"Pix and installment pricing"},
+  {"id":"england-first-payslip","country":"England","author":"Profyn","title":"Your First Payslip Explained","blurb":"Rebuild a first payslip from shift records, reconcile gross and take-home pay, and write a clear payroll query if the hours differ.","cat":"Profyn Around the Globe","level":"Beginner","modules":3,"hours":"0h 45m","short":"checking an England payslip"},
+  {"id":"south-africa-prepaid-electricity","country":"South Africa","author":"Profyn","title":"Budgeting for Prepaid Electricity","blurb":"Use your meter balance and recent kWh readings to estimate how long a top-up will last and plan for payday.","cat":"Profyn Around the Globe","level":"Beginner","modules":3,"hours":"0h 45m","short":"prepaid electricity budgeting"},
+  {"id":"australia-changing-shifts","country":"Australia","author":"Profyn","title":"Budgeting When Your Shifts Change","blurb":"Build an essentials budget around a quiet roster, then use a busier week to cover a future shortfall.","cat":"Profyn Around the Globe","level":"Beginner","modules":3,"hours":"0h 45m","short":"budgeting around casual rosters"}
 ];
 
+const WORLD_COLLECTION = "Profyn Around the Globe";
 const CATEGORIES = [
+  { name:WORLD_COLLECTION, icon:"squares-four" },
   { name:"Money Basics", icon:"wallet" },
   { name:"Banking & Spending", icon:"bank" },
   { name:"Credit & Debt", icon:"credit-card" },
@@ -648,9 +655,9 @@ function toast(title, desc){
 /* ---------- routing ---------- */
 /* ---------- routing: every view has a real URL, so each one can be indexed ---------- */
 const SITE = 'https://profyn.org';
-const PAGES = ['home','courses','course','track-cert','practice','workshops','listen','about','team','join','login','learning','welcome','privacy','terms','404'];
-const NAV_FOR = { courses:'courses', course:'courses', 'track-cert':'courses', practice:'practice', workshops:'workshops', listen:'listen', about:'about', team:'team', learning:'learning' };
-const PATHS = { home:'/', courses:'/courses/', practice:'/practice/', workshops:'/workshops/', listen:'/listen/', about:'/about/', team:'/team/',
+const PAGES = ['home','courses','course','track-cert','practice','workshops','listen','around-the-globe','case-challenge','about','team','join','login','learning','welcome','privacy','terms','404'];
+const NAV_FOR = { courses:'courses', course:'courses', 'track-cert':'courses', practice:'practice', workshops:'workshops', listen:'listen', 'around-the-globe':'around-the-globe', 'case-challenge':'case-challenge', about:'about', team:'team', learning:'learning' };
+const PATHS = { home:'/', courses:'/courses/', practice:'/practice/', workshops:'/workshops/', listen:'/listen/', 'around-the-globe':'/around-the-globe/', 'case-challenge':'/case-challenge/', about:'/about/', team:'/team/',
                 join:'/join/', login:'/login/', learning:'/my-learning/', welcome:'/welcome/', privacy:'/privacy/', terms:'/terms/' };
 const pathFor = (page, param) => page === 'course' ? `/courses/${param}/` : (PATHS[page] || null);
 /* the single-file preview runs from a .html file or file://, where routes do not exist */
@@ -667,8 +674,10 @@ function routeFromPath(path){
 }
 
 const ROUTE_META = {
-  home:      { title:'Profyn - Money skills for early careers', desc:'Student-led financial literacy for Gen Z. 40 free courses on budgeting, credit scores, student loans, taxes and investing, plus live workshops.' },
-  courses:   { title:'40 Free Personal Finance Courses for Students | Profyn', desc:'Budgeting, credit scores, student loans, taxes, investing and more. 40 free, self-paced courses built for high school and college students.' },
+  'around-the-globe': { title:"Profyn Around the Globe | Profyn", desc:"Explore country-specific personal finance lessons and meet the international contributors who bring local perspectives to Profyn." },
+  'case-challenge': { title:"International Financial Case Challenge | Profyn", desc:"Compete solo in Profyn’s 2027 financial case challenge. See the two November rounds, the presentation brief, and the suggested judging rubric." },
+  home:      { title:'Profyn - Money skills for early careers', desc:'Student-led financial literacy for Gen Z. 45 free courses on budgeting, credit scores, student loans, taxes and investing, plus live workshops.' },
+  courses:   { title:'45 Free Personal Finance Courses for Students | Profyn', desc:'Budgeting, credit scores, student loans, taxes, investing and more. 45 free, self-paced courses built for high school and college students.' },
   practice:  { title:'Personal Finance Practice Questions | Profyn', desc:'270 practice questions across nine topics, from budgeting and credit to taxes and investing. Every answer explains the reasoning.' },
   workshops: { title:'Live Financial Literacy Workshops | Profyn', desc:'Free two-hour workshops on Zoom. One money topic worked through properly, with time for your questions at the end.' },
   listen:    { title:'Personal Finance Audio Library | Profyn', desc:'Short audio episodes on one money idea each, from credit scores to index funds. Made for a commute or a walk.' },
@@ -743,7 +752,7 @@ function go(page, param, opts = {}){
   currentPage = page; currentParam = param;
 
   const activeNav = NAV_FOR[page];
-  $$('.nav-link').forEach(l => {
+  $$('.nav-links [data-go], #navPanel > [data-go]').forEach(l => {
     if (l.dataset.go === activeNav) l.setAttribute('aria-current', 'page');
     else l.removeAttribute('aria-current');
   });
@@ -780,6 +789,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   e.preventDefault();
   go(t.dataset.go);
+  if (t.closest('.nav-links, #navPanel')) $('#page-' + currentPage)?.querySelector('h1, h2')?.focus({preventScroll:true});
 });
 window.addEventListener('popstate', () => {
   const r = routeFromPath(location.pathname);
@@ -798,7 +808,11 @@ $('#navToggle').addEventListener('click', () => {
   $('#navToggle').setAttribute('aria-expanded', String(open));
   $('#navToggle').innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-${open ? 'x' : 'list'}"/></svg>`;
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNavPanel(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !$('#navPanel').classList.contains('open')) return;
+  closeNavPanel();
+  $('#navToggle').focus();
+});
 
 /* ---------- form validation (inline, never alert) ---------- */
 function fieldError(input, bad){
@@ -1212,6 +1226,7 @@ function courseCard(t, extraClass, style){
       <span class="tag tag-quiet">${esc(t.level)}</span>
     </span>
     <h3>${esc(t.title)}</h3>
+    ${t.country ? '<span class="meta cc-country">' + esc(t.country) + '</span>' : ''}
     <p>${esc(t.blurb)}</p>
     <span class="cc-foot">
       <span class="cc-meta">
@@ -1229,7 +1244,7 @@ function matches(t, ignoreCat){
   const q = fQuery.trim().toLowerCase();
   if (fLevel !== 'All' && t.level !== fLevel) return false;
   if (!ignoreCat && fCat !== 'All' && t.cat !== fCat) return false;
-  if (q && !`${t.title} ${t.blurb} ${t.cat} ${t.short} ${t.level}`.toLowerCase().includes(q)) return false;
+  if (q && !`${t.title} ${t.blurb} ${t.cat} ${t.short} ${t.level} ${t.country || ""}`.toLowerCase().includes(q)) return false;
   return true;
 }
 
@@ -1256,6 +1271,7 @@ function renderCourses(){
   $('#courseCount').textContent = filtered
     ? `Showing ${list.length} of ${TRACKS.length} courses`
     : `All ${TRACKS.length} courses`;
+  $('#worldCollection').hidden = fCat !== WORLD_COLLECTION && fCat !== 'All';
   $('#searchClear').hidden = !fQuery;
   observeReveals($('#page-courses'));
 }
@@ -1609,6 +1625,10 @@ function uniqueQs(list, take){
 
 function buildTrack(id){
   const t = TRACKS.find(x => x.id === id) || TRACKS[0];
+  const authored = WORLD_COURSES[t.id];
+  if (authored){
+    return { ...t, lessons:authored.lessons, exam:seeded(authored.exam, t.id.length + t.modules) };
+  }
   const C = COURSE_CONTENT[t.id];
   const pool = C.qs;
 
@@ -1638,6 +1658,9 @@ function openCourse(id){
   const next = track.lessons.findIndex((_, i) => !done.includes(i));
   cd = { track, view:'lesson', at: next < 0 ? 0 : next, done: [...done], sel:null, checked:false, exam:{}, examSent:false, passed:false, score:0 };
   $('#cdCrumb').textContent = track.title;
+  const intro = $('#cdCourseIntro');
+  intro.hidden = !track.country;
+  intro.innerHTML = track.country ? `<p class="eyebrow">${esc(track.country)}</p><h1>${esc(track.title)}</h1><p class="lede">${esc(track.blurb)}</p><p class="meta">By ${esc(track.author)}</p>` : '';
   renderCdSide();
   renderCdMain();
 }
@@ -1695,7 +1718,7 @@ function renderCdMain(){
     main.innerHTML = `
       <div class="cd-panel">
         <span class="meta">Lesson ${String(l.n).padStart(2,'0')} of ${track.lessons.length}</span>
-        <h1>${esc(l.title)}</h1>
+        <${track.country ? 'h2' : 'h1'}>${esc(l.title)}</${track.country ? 'h2' : 'h1'}>
         <p class="lesson-kicker">${esc(l.shape)} · ${countWords(l.body)} words</p>
         <div class="lesson-body">${l.body}</div>
         <div class="lesson-actions">
@@ -1732,7 +1755,7 @@ function renderCdMain(){
     main.innerHTML = `
       <div class="cd-panel">
         <span class="meta">Lesson ${String(l.n).padStart(2,'0')} · ${l.quiz.length} questions · ${Math.ceil(l.quiz.length*0.6)} correct to pass</span>
-        <h1 style="margin-bottom:26px">Quick check</h1>
+        <${track.country ? 'h2' : 'h1'} style="margin-bottom:26px">Quick check</${track.country ? 'h2' : 'h1'}>
         ${l.quiz.map((q, qi) => `
           <div class="exam-q" data-lq="${qi}">
             <span class="meta qn">Question ${qi + 1}</span>
@@ -1779,10 +1802,12 @@ function renderCdMain(){
 
       const btn = $('#cdCheck');
       const last = at === track.lessons.length - 1;
-      btn.textContent = `${score}/${l.quiz.length} · ${passed ? (last ? 'Go to final exam' : 'Next lesson') : 'Try again'}`;
+      const complete = cd.done.length === track.lessons.length;
+      btn.textContent = `${score}/${l.quiz.length} · ${passed ? (last && complete ? 'Go to final exam' : 'Next lesson') : 'Try again'}`;
       btn.onclick = () => {
         if (!passed){ cd.checked = false; renderCdMain(); return; }
-        if (last){ cd.view = 'exam'; } else { cd.at++; cd.view = 'lesson'; }
+        if (last && complete){ cd.view = 'exam'; }
+        else { cd.at = last ? track.lessons.findIndex((_, i) => !cd.done.includes(i)) : cd.at + 1; cd.view = 'lesson'; }
         cd.checked = false; renderCdSide(); renderCdMain();
       };
     });
@@ -1802,7 +1827,7 @@ function renderExam(){
     main.innerHTML = `
       <div class="cd-panel">
         <span class="meta">Final exam · ${total} questions · ${need} correct to pass (${Math.round(EXAM_PASS*100)}%)</span>
-        <h1 style="margin:8px 0 26px">${esc(track.title)}</h1>
+        <${track.country ? 'h2' : 'h1'} style="margin:8px 0 26px">${track.country ? 'Final exam' : esc(track.title)}</${track.country ? 'h2' : 'h1'}>
         <div class="exam-progress"><span id="exProg">0 of ${total} answered</span>
           <div class="bar"><span id="exBar" style="width:0%"></span></div></div>
         ${track.exam.map((q, i) => `
