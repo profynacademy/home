@@ -2182,7 +2182,7 @@ document.addEventListener('play', event => {
 }, true);
 
 // Set this to the deployed Profyn-owned Apps Script web app after sender setup.
-const NEWSLETTER_ENDPOINT = '';
+const NEWSLETTER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzGxDD5TTrx99IvNnycjwpKksZbh4cGaOmL1mx1PNuHKf1G9rgSH2lhuqTDQceWhfKOkA/exec';
 
 function newsletterEndpointReady(){
   return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(NEWSLETTER_ENDPOINT);
@@ -2240,9 +2240,7 @@ function submitNewsletter(email){
 }
 
 $('#newsSubmit').disabled = !newsletterEndpointReady();
-if (!newsletterEndpointReady()){
-  newsletterStatus('Monthly newsletter signup is being prepared. Check back soon.');
-}
+newsletterStatus(newsletterEndpointReady() ? '' : 'Monthly newsletter signup is being prepared. Check back soon.');
 
 $('#newsForm').addEventListener('submit', async e => {
   e.preventDefault();
