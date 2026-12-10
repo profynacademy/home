@@ -2194,7 +2194,7 @@ function newsletterStatus(message){
   status.hidden = !message;
 }
 
-function submitNewsletter(email){
+function submitNewsletter(fields){
   return new Promise((resolve, reject) => {
     const nonce = crypto.randomUUID();
     const iframe = document.createElement('iframe');
@@ -2206,8 +2206,7 @@ function submitNewsletter(email){
     form.action = NEWSLETTER_ENDPOINT;
     form.target = iframe.name;
     form.hidden = true;
-    const fields = {email, nonce, origin:location.origin, consent:'yes', website:$('#newsWebsite').value};
-    Object.entries(fields).forEach(([name, value]) => {
+    Object.entries({...fields, nonce, origin:location.origin}).forEach(([name, value]) => {
       const input = document.createElement('input');
       input.type = 'hidden';
       input.name = name;
@@ -2250,7 +2249,7 @@ $('#newsForm').addEventListener('submit', async e => {
   const restore = busy($('#newsSubmit'), 'Subscribing');
   newsletterStatus('');
   try {
-    const message = await submitNewsletter(email.value.trim());
+    const message = await submitNewsletter({email:email.value.trim(), consent:'yes', website:$('#newsWebsite').value});
     clearForm($('#newsForm'));
     newsletterStatus(message);
     toast('Check your inbox', message);
@@ -2260,6 +2259,46 @@ $('#newsForm').addEventListener('submit', async e => {
     restore();
   }
 });
+
+function showNewsletterAction(){
+  const url = new URL(location.href);
+  const action = url.searchParams.get('newsletter');
+  if (url.pathname !== '/listen/' || (action !== 'confirm' && action !== 'unsubscribe')) return;
+
+  const token = url.hash.slice(1);
+  const form = $('#newsForm');
+  const panel = document.createElement('div');
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  panel.append(status);
+  form.replaceWith(panel);
+  if (!/^[a-f0-9-]{72}$/i.test(token) || !newsletterEndpointReady()){
+    status.textContent = 'This newsletter link is unavailable.';
+    return;
+  }
+
+  const button = document.createElement('button');
+  button.className = 'btn btn-block';
+  button.type = 'button';
+  button.textContent = action === 'confirm' ? 'Confirm subscription' : 'Unsubscribe';
+  panel.prepend(button);
+  button.scrollIntoView({block:'center'});
+  button.focus({preventScroll:true});
+  button.addEventListener('click', async () => {
+    const restore = busy(button, 'Saving');
+    try {
+      status.textContent = await submitNewsletter({action, token});
+      button.remove();
+      history.replaceState(history.state, '', url.pathname);
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      restore();
+    }
+  });
+}
+
+showNewsletterAction();
 
 /* =========================================================
    CERTIFICATES

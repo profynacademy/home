@@ -29,8 +29,8 @@ signup("Person@Example.com");assert(state.rows[1][2]==="pending"&&state.sent.len
 signup("person@example.com");assert(state.sent.length===1,"Duplicate welcome");
 assert(signup("bad").html.includes('"ok":false'),"Invalid email rejection");
 assert(service.doPost({parameter:{email:"x@example.com",origin:"https://elsewhere.test",consent:"yes"}}).html.includes('"ok":false'),"Origin rejection");
-const token=state.rows[1][3];service.doGet({parameter:{action:"confirm",token}});assert(state.rows[1][2]==="pending","Scanner cannot confirm");
-service.doPost({parameter:{action:"confirm",token}});assert(state.rows[1][2]==="active"&&state.rows[1][6],"Confirmation");
+const token=state.rows[1][3];assert(state.sent[0].htmlBody.includes('https://profyn.org/listen/?newsletter=confirm#'+token),'Welcome points to Profyn confirmation');service.doGet({parameter:{action:"confirm",token}});assert(state.rows[1][2]==="pending","Scanner cannot confirm");
+service.doPost({parameter:{action:"confirm",token,origin:"https://profyn.org",nonce:"confirm-check"}});assert(state.rows[1][2]==="active"&&state.rows[1][6],"Confirmation");
 service.processNewsletterQueue();service.processNewsletterQueue();assert(state.sent.length===2&&state.rows[1][5]==="2026-12","One edition per subscriber");
 assert(state.sent[1].body.includes("Unsubscribe:"),"Unsubscribe footer");
 service.doGet({parameter:{action:"unsubscribe",token}});assert(state.rows[1][2]==="active","Scanner cannot unsubscribe");

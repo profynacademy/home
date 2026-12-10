@@ -34,7 +34,7 @@ function setupNewsletter() {
 }
 
 function actionUrl(action, token) {
-  return ScriptApp.getService().getUrl() + '?action=' + action + '&token=' + encodeURIComponent(token);
+  return PROFYN_ORIGIN + '/listen/?newsletter=' + action + '#' + encodeURIComponent(token);
 }
 
 function welcomeMessage(token) {
@@ -71,7 +71,11 @@ function subscriptionReceipt(nonce, ok, message) {
 function doPost(event) {
   const parameters = (event && event.parameter) || {};
   if (parameters.action === 'unsubscribe' || parameters.action === 'confirm') {
-    return finishSubscriberAction(parameters.action, parameters.token);
+    const nonce = String(parameters.nonce || '').slice(0, 100);
+    if (nonce && parameters.origin !== PROFYN_ORIGIN) {
+      return subscriptionReceipt(nonce, false, 'Please open this link on Profyn.');
+    }
+    return finishSubscriberAction(parameters.action, parameters.token, nonce);
   }
   const nonce = String(parameters.nonce || '').slice(0, 100);
   if (parameters.origin !== PROFYN_ORIGIN || parameters.consent !== 'yes') {
@@ -135,26 +139,29 @@ function doGet(event) {
   return HtmlService.createHtmlOutput('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><h1>' + label + '?</h1><form method="post" action="' + ScriptApp.getService().getUrl() + '"><input type="hidden" name="action" value="' + action + '"><input type="hidden" name="token" value="' + token + '"><button type="submit">' + label + '</button></form>');
 }
 
-function finishSubscriberAction(action, token) {
+function finishSubscriberAction(action, token, nonce) {
+  const respond = (ok, message) => nonce
+    ? subscriptionReceipt(nonce, ok, message)
+    : HtmlService.createHtmlOutput('<p>' + message + '</p>');
   assertNewsletterOwner();
-  if (!validToken(token)) return HtmlService.createHtmlOutput('<p>This newsletter link is invalid.</p>');
+  if (!validToken(token)) return respond(false, 'This newsletter link is invalid.');
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const sheet = newsletterSheet();
     const rows = sheet.getDataRange().getValues();
     const index = rows.findIndex((row, i) => i > 0 && row[3] === token);
-    if (index < 1) return HtmlService.createHtmlOutput('<p>This newsletter link is no longer valid.</p>');
+    if (index < 1) return respond(false, 'This newsletter link is no longer valid.');
     if (action === 'unsubscribe') {
       sheet.getRange(index + 1, 3).setValue('unsubscribed');
-      return HtmlService.createHtmlOutput('<h1>You’re unsubscribed.</h1><p>You can subscribe again at <a href="https://profyn.org/listen/">Profyn</a> whenever you like.</p>');
+      return respond(true, 'You’re unsubscribed from the Profyn newsletter.');
     }
     if (rows[index][2] === 'unsubscribed') {
-      return HtmlService.createHtmlOutput('<p>Please sign up again at <a href="https://profyn.org/listen/">Profyn</a> to receive the newsletter.</p>');
+      return respond(false, 'Please sign up again to receive the Profyn newsletter.');
     }
     sheet.getRange(index + 1, 3).setValue('active');
     sheet.getRange(index + 1, 7).setValue(new Date().toISOString());
-    return HtmlService.createHtmlOutput('<h1>You’re subscribed!</h1><p>Your monthly Profyn newsletter will arrive here. <a href="https://profyn.org">Back to Profyn</a></p>');
+    return respond(true, 'You’re subscribed! Look out for the monthly newsletter in your inbox.');
   } finally {
     lock.releaseLock();
   }
