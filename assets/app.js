@@ -675,7 +675,7 @@ function routeFromPath(path){
 
 const ROUTE_META = {
   'around-the-globe': { title:"Profyn Around the Globe | Profyn", desc:"Explore country-specific personal finance lessons and meet the international contributors who bring local perspectives to Profyn." },
-  'case-challenge': { title:"International Financial Case Challenge | Profyn", desc:"Compete solo in Profyn’s 2027 financial case challenge. See the two November rounds, the presentation brief, and the suggested judging rubric." },
+  'case-challenge': { title:"International Financial Case Challenge | Profyn", desc:"Compete solo in Profyn’s 2027 financial case challenge. See the two September rounds, the presentation brief, and the suggested judging rubric." },
   home:      { title:'Profyn - Money skills for early careers', desc:'Student-led financial literacy for Gen Z. 45 free courses on budgeting, credit scores, student loans, taxes and investing, plus live workshops.' },
   courses:   { title:'45 Free Personal Finance Courses for Students | Profyn', desc:'Budgeting, credit scores, student loans, taxes, investing and more. 45 free, self-paced courses built for high school and college students.' },
   practice:  { title:'Personal Finance Practice Questions | Profyn', desc:'270 practice questions across nine topics, from budgeting and credit to taxes and investing. Every answer explains the reasoning.' },
